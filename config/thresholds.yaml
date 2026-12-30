@@ -2,7 +2,7 @@
 #   absolute: 0.05 means 5 points on the 0-1 scale
 #   relative: 0.25 means 25% more than the baseline
 accuracy:           {kind: absolute, max_worsening: 0.05}   # 1 question in 20
-# LLM-judged on 16 questions, so one changed verdict is 6 points. 0.10 allows one, not two.
+# LLM-judged on 23 rag_support questions, so one changed verdict is about 4 points.
 relevance:          {kind: absolute, max_worsening: 0.10}
 faithfulness:       {kind: absolute, max_worsening: 0.10}
 hallucination_rate: {kind: absolute, max_worsening: 0.10}

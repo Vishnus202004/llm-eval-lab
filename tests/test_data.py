@@ -24,8 +24,8 @@ def test_log_pattern_accepts_common_spellings(answer: str) -> None:
 def test_rag_labels_point_to_real_chunks() -> None:
     questions = data.load_questions("rag_support")
     chunk_ids = {chunk.id for chunk in data.load_chunks()}
-    assert len(questions) == 20
-    assert sum(not q.answerable for q in questions) == 4
+    assert len(questions) == 30
+    assert sum(not q.answerable for q in questions) == 7
     for q in questions:
         assert bool(q.gold_chunks) == q.answerable, q.id
         assert set(q.gold_chunks) <= chunk_ids, q.id

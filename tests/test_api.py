@@ -40,7 +40,7 @@ def test_run_details_report_and_compare(client: TestClient) -> None:
     assert client.get("/api/runs").json() == []
     run_id = finished_run(client)
     details = client.get(f"/api/runs/{run_id}").json()
-    assert details["run"]["status"] == "done" and len(details["cases"]) == 20
+    assert details["run"]["status"] == "done" and len(details["cases"]) == 30
     first = details["cases"][0]
     assert first["question"] and len(first["contexts"]) == 3 and first["scores"]
 

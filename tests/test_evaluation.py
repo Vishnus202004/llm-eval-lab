@@ -92,8 +92,8 @@ def test_regex_and_retrieval_metrics() -> None:
 @pytest.mark.parametrize("dataset, expected", [
     ("general_qa", {"accuracy": 20, "relevance": 20}),
     ("rag_support", {
-        "accuracy": 20, "relevance": 16, "faithfulness": 16, "hallucination_rate": 16,
-        "retrieval_recall": 16, "retrieval_mrr": 16}),
+        "accuracy": 30, "relevance": 23, "faithfulness": 23, "hallucination_rate": 23,
+        "retrieval_recall": 23, "retrieval_mrr": 23}),
 ])
 def test_full_mock_run(dataset: str, expected: dict[str, int], config: Config, store: Store) -> None:
     plan = create_run(config, store, dataset, "v1", ["mock-weak"], "mock-judge")
