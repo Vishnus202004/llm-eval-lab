@@ -1,4 +1,3 @@
-// Small shared pieces.
 import { type Interval } from "./api";
 
 export function Loading() {

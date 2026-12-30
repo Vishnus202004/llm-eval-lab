@@ -1,4 +1,3 @@
-// Types for the API responses, and one hook to load them.
 import { useCallback, useEffect, useState } from "react";
 
 export interface Run {

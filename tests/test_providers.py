@@ -156,14 +156,14 @@ def test_per_minute_limit_is_not_a_daily_quota(config: Config, store: Store) -> 
     assert server.client.generate(config.model("gemini"), "hi").text == "Paris"
 
 
-@pytest.mark.parametrize("status, expected, requests", [(400, ProviderError, 1), (401, ModelUnavailable, 1)])
+@pytest.mark.parametrize("status, expected", [(400, ProviderError), (401, ModelUnavailable)])
 def test_bad_requests_are_not_retried(
-    status: int, expected: type[Exception], requests: int, config: Config, store: Store
+    status: int, expected: type[Exception], config: Config, store: Store
 ) -> None:
     server = FakeServer(store, httpx.Response(status, text="no"))
     with pytest.raises(expected):
         server.client.generate(config.model("gemini"), "hi")
-    assert len(server.requests) == requests
+    assert len(server.requests) == 1
 
 
 def test_empty_answer_is_an_error_and_is_not_cached(config: Config, store: Store) -> None:

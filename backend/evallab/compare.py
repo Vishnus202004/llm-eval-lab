@@ -2,7 +2,7 @@
 
 from typing import Any
 
-from .analysis import MIN_COVERAGE, RunData, Values, mean, paired_difference, percentile
+from .analysis import MIN_COVERAGE, RunData, Values, mean, percentile
 from .config import ConfigError
 from .metrics import METRICS
 
@@ -36,7 +36,7 @@ def compare_metric(metric: str, new: Values, old: Values, rule: dict[str, Any]) 
     if not new and not old:
         return None
     row = {"metric": metric, "limit": rule["max_worsening"], "kind": rule["kind"], "n": 0,
-           "baseline": None, "current": None, "worsening": None, "interval": None}
+           "baseline": None, "current": None, "worsening": None}
     common = sorted(new.keys() & old.keys())
     if not common or len(common) < MIN_COVERAGE * len(old):
         return row | {"n": len(common), "status": "too few"}
@@ -50,10 +50,8 @@ def compare_metric(metric: str, new: Values, old: Values, rule: dict[str, Any]) 
     if rule["kind"] == "relative":
         worsening = worsening / base if base else (1.0 if worsening > 0 else 0.0)
 
-    difference = None if is_p95 else paired_difference(new, old)
     return row | {
         "n": len(common), "baseline": base, "current": current, "worsening": worsening,
-        "interval": difference and [difference["low"], difference["high"]],
         "status": "worse" if worsening > rule["max_worsening"] + 1e-9 else "ok",
     }
 

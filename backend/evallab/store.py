@@ -67,7 +67,6 @@ class Store:
         with self._connect() as db:
             return [dict(row) for row in db.execute(sql, args)]
 
-    # Cache
     def get_cached(self, key: str) -> Generation | None:
         rows = self._rows(
             "SELECT text, latency_s, input_tokens, output_tokens FROM cache WHERE key = ?", key
@@ -81,7 +80,6 @@ class Store:
             "created_at": now(),
         })
 
-    # Runs
     def create_run(self, run: dict[str, Any]) -> None:
         self._insert("runs", run | {"models": json.dumps(run["models"]), "created_at": now()})
 
@@ -114,7 +112,6 @@ class Store:
     def get_scores(self, run_id: str) -> list[dict[str, Any]]:
         return self._rows("SELECT * FROM scores WHERE run_id = ? ORDER BY rowid", run_id)
 
-    # Baselines
     def set_baseline(self, dataset: str, run_id: str) -> None:
         self._insert("baselines", {"dataset": dataset, "run_id": run_id})
 
