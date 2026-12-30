@@ -1,0 +1,3 @@
+Answer the question with only the final answer: a name, a number or a short phrase. Do not explain.
+
+Question: {{question}}

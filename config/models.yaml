@@ -1,0 +1,96 @@
+# Model IDs, prices (USD per million tokens) and limits checked on 2026-12-30.
+# "rpm" is our own pacing. Providers change limits, so check your own account:
+#   Gemini  https://aistudio.google.com/rate-limit   (per-model limits are not in the public docs)
+#   Groq    https://console.groq.com/docs/rate-limits (free gpt-oss-20b: 10/min, 100/day, 8K tokens/min)
+#   Mistral https://docs.mistral.ai/inference/rate-limits
+# "params" is merged into the request body. Temperature is not set because
+# newer Claude models reject it, so every model runs on its own default.
+
+defaults:
+  models: [gemini]
+  judge: gemini-3.1        # a different model from the candidate, with its own quota
+  max_output_tokens: 2048  # includes hidden reasoning tokens
+
+models:
+  gemini:
+    provider: gemini
+    model_id: gemini-3.5-flash-lite
+    key_name: GEMINI_API_KEY
+    rpm: 10
+    input_price: 0.30
+    output_price: 2.50
+
+  gemini-3.1:
+    provider: gemini
+    model_id: gemini-3.1-flash-lite   # Google shuts this down on 2027-05-07
+    key_name: GEMINI_API_KEY
+    rpm: 10
+    input_price: 0.25
+    output_price: 1.50
+
+  gpt-oss:
+    provider: groq
+    model_id: openai/gpt-oss-20b
+    key_name: GROQ_API_KEY
+    rpm: 8
+    input_price: 0.17
+    output_price: 0.36
+    params: {reasoning_effort: low}
+
+  openai:                    # paid
+    provider: openai
+    model_id: gpt-6-luna
+    key_name: OPENAI_API_KEY
+    rpm: 60
+    input_price: 0.10
+    output_price: 0.50
+    params: {reasoning_effort: low}
+
+  claude:                    # paid
+    provider: anthropic
+    model_id: claude-haiku-5-5
+    key_name: ANTHROPIC_API_KEY
+    rpm: 40
+    input_price: 0.10        # for prompts up to 100,000 tokens
+    output_price: 0.50
+    params: {output_config: {effort: low}}
+
+  mistral:
+    provider: mistral
+    model_id: mistral-small-2603
+    key_name: MISTRAL_API_KEY
+    rpm: 30
+    input_price: 0.15
+    output_price: 0.60
+
+  llama:                     # runs on your computer
+    provider: ollama
+    model_id: llama3.2:3b
+    rpm: 600
+    input_price: 0
+    output_price: 0
+
+  # Offline mocks. Everything they produce is demo data.
+  mock-good:
+    provider: mock
+    model_id: mock-good
+    rpm: 100000
+    input_price: 0.50
+    output_price: 1.50
+    params: {role: answer, error_rate: 0.05, latency_s: 0.9}
+
+  mock-weak:
+    provider: mock
+    model_id: mock-weak
+    rpm: 100000
+    input_price: 0.10
+    output_price: 0.30
+    params: {role: answer, error_rate: 0.40, latency_s: 0.3}
+
+  mock-judge:
+    provider: mock
+    model_id: mock-judge
+    rpm: 100000
+    input_price: 0
+    output_price: 0
+    params: {role: judge, latency_s: 0.1}

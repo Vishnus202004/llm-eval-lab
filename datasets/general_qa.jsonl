@@ -1,0 +1,20 @@
+{"id": "qa-01", "question": "What is the chemical symbol for tungsten?", "reference": "W", "pattern": "\\bW\\b"}
+{"id": "qa-02", "question": "Which planet in the Solar System has the shortest day?", "reference": "Jupiter", "pattern": "(?i)\\bjupiter\\b"}
+{"id": "qa-03", "question": "What is 17 multiplied by 23?", "reference": "391", "pattern": "\\b391\\b"}
+{"id": "qa-04", "question": "Who wrote the novel 'Frankenstein'?", "reference": "Mary Shelley", "pattern": "(?i)\\bshelley\\b"}
+{"id": "qa-05", "question": "What is the capital city of Australia?", "reference": "Canberra", "pattern": "(?i)\\bcanberra\\b"}
+{"id": "qa-06", "question": "In which year did the Berlin Wall fall?", "reference": "1989", "pattern": "\\b1989\\b"}
+{"id": "qa-07", "question": "What is the largest organ of the human body?", "reference": "The skin", "pattern": "(?i)\\bskin\\b"}
+{"id": "qa-08", "question": "How many bits are in one byte?", "reference": "8", "pattern": "(?i)\\b(8|eight)\\b"}
+{"id": "qa-09", "question": "What is the time complexity of binary search on a sorted array of n items?", "reference": "O(log n)", "pattern": "(?i)\\\\?log(arithmic|_?\\{?2?\\}?\\s*\\(?\\s*\\{?n)"}
+{"id": "qa-10", "question": "Which data structure works on the last-in, first-out principle?", "reference": "A stack", "pattern": "(?i)\\bstack\\b"}
+{"id": "qa-11", "question": "What is the square root of 361?", "reference": "19", "pattern": "\\b19\\b"}
+{"id": "qa-12", "question": "Which ocean is the deepest?", "reference": "The Pacific Ocean", "pattern": "(?i)\\bpacific\\b"}
+{"id": "qa-13", "question": "Which gas makes up most of Earth's atmosphere?", "reference": "Nitrogen", "pattern": "(?i)\\bnitrogen\\b|\\bN(2|₂)"}
+{"id": "qa-14", "question": "What is the currency of Japan?", "reference": "The yen", "pattern": "(?i)\\byen\\b"}
+{"id": "qa-15", "question": "A shirt costs $40 after a 20% discount. What was its original price in dollars?", "reference": "$50", "pattern": "\\b50\\b"}
+{"id": "qa-16", "question": "Which HTTP status code means 'Not Found'?", "reference": "404", "pattern": "\\b404\\b"}
+{"id": "qa-17", "question": "Who painted 'The Starry Night'?", "reference": "Vincent van Gogh", "pattern": "(?i)\\bgogh\\b"}
+{"id": "qa-18", "question": "What is the smallest prime number greater than 50?", "reference": "53", "pattern": "\\b53\\b"}
+{"id": "qa-19", "question": "Which element has the atomic number 26?", "reference": "Iron", "pattern": "(?i)\\biron\\b"}
+{"id": "qa-20", "question": "A train travels 180 km in 2.5 hours. What is its average speed in km/h?", "reference": "72 km/h", "pattern": "\\b72\\b"}

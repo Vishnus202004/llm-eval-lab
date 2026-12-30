@@ -1,0 +1,12 @@
+# Every qa prompt version side by side. See README.md for how to run it.
+# The model is EVALLAB_MODEL, or the default in config/models.yaml.
+description: "general_qa: compare prompt versions"
+
+prompts:
+  - file://../prompts/qa/*.txt
+
+providers:
+  - id: file://provider.py
+    label: evallab
+
+tests: file://tests.py:general_qa
